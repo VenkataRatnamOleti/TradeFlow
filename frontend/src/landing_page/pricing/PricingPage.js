@@ -1,12 +1,14 @@
-import React from 'react'
-import Hero from './Hero';
-import Brokarage from './Brokarage';
+import React from "react";
+import Hero from "./Hero";
+import Brokarage from "./Brokarage";
 
 function PricingPage() {
-    return ( <>
-        <Hero />
-        <Brokarage />
-    </> );
+  return (
+    <>
+      <Hero />
+      <Brokarage />
+    </>
+  );
 }
 
 export default PricingPage;
