@@ -1,0 +1,13 @@
+.pricing img{
+    width: 130px;
+}
+
+.pricing{
+    display: flex;
+    flex-direction: row;
+}
+
+.pricing p{
+    margin: auto;
+    font-size: x-small !important;
+}
