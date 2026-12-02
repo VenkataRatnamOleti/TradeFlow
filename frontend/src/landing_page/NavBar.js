@@ -1,11 +1,20 @@
 import React from "react";
-
+import "./NavBar.css";
 function NavBar() {
   return (
-    <nav class="navbar md:navbar-expand bg-1" data-bs-theme="light">
-      <div class="container-fluid">
+    <nav
+      class="navbar md:navbar-expand bg-1 border-bottom fixed-top p-5"
+      data-bs-theme="light"
+      style={{
+        backgroundColor: "#FFF",
+        height: "70px",
+        margin: "0 auto",
+        paddingLeft: "15rem",
+      }}
+    >
+      <div class="container">
         <a class="navbar-brand" href="#">
-          Navbar
+          <img src="images/logo.svg" style={{ width: "25%" }} />
         </a>
         <button
           class="btn-icon navbar-toggler"
@@ -22,71 +31,42 @@ function NavBar() {
           id="navbarDrawer"
           aria-labelledby="navbarDrawerLabel"
         >
-          <div class="drawer-header">
-            <h5 class="drawer-title" id="navbarDrawerLabel">
-              Menu
-            </h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="drawer"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="drawer-body mb-2 md:mb-0">
-            <ul class="nav navbar-nav me-auto">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">
-                  Home
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
-                  Link
-                </a>
-              </li>
-              <li class="nav-item">
-                <button
-                  class="nav-link"
-                  type="button"
-                  data-bs-toggle="menu"
-                  aria-expanded="false"
-                >
-                  Menu
-                </button>
-                <div class="menu">
-                  <a class="menu-item" href="#">
-                    Action
+          <form class="hstack gap-2" role="search">
+            <div class="drawer-body mb-2 md:mb-0">
+              <ul class="nav navbar-nav me-auto">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#">
+                    Signup
                   </a>
-                  <a class="menu-item" href="#">
-                    Another action
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="#">
+                    About
                   </a>
-                  <hr class="menu-divider" />
-                  <a class="menu-item" href="#">
-                    Something else here
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="#">
+                    Products
                   </a>
-                </div>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">
-                  Disabled
-                </a>
-              </li>
-            </ul>
-            <form class="hstack gap-2" role="search">
-              <input
-                class="form-control"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button class="btn-solid btn-icon theme-secondary" type="submit">
-                <svg class="bi" width="16" height="16">
-                  <use href="#search" />
-                </svg>
-              </button>
-            </form>
-          </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="#">
+                    Pricing
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="#">
+                    Support
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="#">
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </form>
         </dialog>
       </div>
     </nav>
