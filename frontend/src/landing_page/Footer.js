@@ -3,7 +3,25 @@ function Footer() {
   return (
     <div className="container">
       <div className="row">
-        <div className="col"></div>
+        <div className="col">
+          <img src="images/logo.svg" />
+          <p>© 2010 - 2026, Zerodha Broking Ltd. All rights reserved.</p>
+          <div className="col">
+            <i className="fa fa-twitter" aria-hidden="true"></i>
+            <i className="fa fa-facebook" aria-hidden="true"></i>
+            <i className="fa fa-instagram" aria-hidden="true"></i>
+            <i className="fa fa-linkedin" aria-hidden="true"></i>
+          </div>
+          <div className="col">
+            <i className="fa fa-youtube-play" aria-hidden="true"></i>
+            <i className="fa fa-whatsapp" aria-hidden="true"></i>
+            <i className="fa fa-telegram" aria-hidden="true"></i>
+          </div>
+          <div className="col">
+            <img src="images/googlePlayBadge.svg" />
+            <img src="images/appstoreBadge.svg" />
+          </div>
+        </div>
         <div className="col">
           <h4>Account</h4>
           <ul>
@@ -33,9 +51,93 @@ function Footer() {
             </li>
           </ul>
         </div>
-        <div className="col"></div>
-        <div className="col"></div>
-        <div className="col"></div>
+        <div className="col">
+          <h4>Support</h4>
+          <ul>
+            <li>
+              <p>Contact us</p>
+            </li>
+            <li>
+              <p>Support portal</p>
+            </li>
+            <li>
+              <p>How to file a complaint?</p>
+            </li>
+            <li>
+              <p>Status of your complaints</p>
+            </li>
+            <li>
+              <p>Bulletin</p>
+            </li>
+            <li>
+              <p>Circular</p>
+            </li>
+            <li>
+              <p>Z-Connect blog</p>
+            </li>
+            <li>
+              <p>Downloads</p>
+            </li>
+          </ul>
+        </div>
+        <div className="col">
+          <h4>Company</h4>
+          <ul>
+            <li>
+              <p>About</p>
+            </li>
+            <li>
+              <p>Philosophy</p>
+            </li>
+            <li>
+              <p>Press & media</p>
+            </li>
+            <li>
+              <p>Careers</p>
+            </li>
+            <li>
+              <p>Zerodha Cares (CSR)</p>
+            </li>
+            <li>
+              <p>Zerodha.tech</p>
+            </li>
+            <li>
+              <p>Open source</p>
+            </li>
+            <li>
+              <p>Referral program</p>
+            </li>
+          </ul>
+        </div>
+        <div className="col">
+          <h4>Quick links</h4>
+          <ul>
+            <li>
+              <p>Upcoming IPOs</p>
+            </li>
+            <li>
+              <p>Brokerage charges</p>
+            </li>
+            <li>
+              <p>Market holidays</p>
+            </li>
+            <li>
+              <p>Economic calendar</p>
+            </li>
+            <li>
+              <p>Calculators</p>
+            </li>
+            <li>
+              <p>Markets</p>
+            </li>
+            <li>
+              <p>Sectors</p>
+            </li>
+            <li>
+              <p>Gift Nifty</p>
+            </li>
+          </ul>
+        </div>
       </div>
       <div className="row">
         <p>
