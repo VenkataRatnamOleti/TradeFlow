@@ -1,0 +1,40 @@
+.footer {
+  padding: 0 6rem;
+}
+
+ul li {
+  margin: 0;
+}
+
+ul li p {
+  margin: 0.75rem 0;
+  color: #666;
+  font-weight: 400;
+}
+
+.col h4 {
+  margin-bottom: 1.5rem;
+}
+
+.quick-links > .col {
+  margin: 0 1.75rem;
+}
+
+.blue {
+  color: blue;
+}
+
+.para p {
+  font-size: 0.65rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  width: 100%;
+  line-height: 1.8;
+}
+
+.copy-rights{
+    font-size: .8rem;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.8;
+}
