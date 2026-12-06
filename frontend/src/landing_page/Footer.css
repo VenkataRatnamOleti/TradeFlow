@@ -1,5 +1,6 @@
 .footer {
   padding: 0 6rem;
+  margin-bottom: 2rem; 
 }
 
 ul li {
@@ -21,7 +22,7 @@ ul li p {
 }
 
 .blue {
-  color: blue;
+  color: #387ed1;
 }
 
 .para p {

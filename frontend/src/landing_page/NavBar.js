@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./NavBar.css";
 function NavBar() {
   return (
@@ -13,9 +14,9 @@ function NavBar() {
       }}
     >
       <div class="container">
-        <a class="navbar-brand" href="#">
+        <Link class="navbar-brand" to="/">
           <img src="images/logo.svg" style={{ width: "25%" }} />
-        </a>
+        </Link>
         <button
           class="btn-icon navbar-toggler"
           type="button"
@@ -35,34 +36,38 @@ function NavBar() {
             <div class="drawer-body mb-2 md:mb-0">
               <ul class="nav navbar-nav me-auto">
                 <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="#">
+                  <Link
+                    class="nav-link active"
+                    aria-current="page"
+                    to="/signup"
+                  >
                     Signup
-                  </a>
+                  </Link>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" href="#">
+                  <Link class="nav-link active" to="/about">
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" href="#">
+                  <Link class="nav-link active" to="/products">
                     Products
-                  </a>
+                  </Link>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" href="#">
+                  <Link class="nav-link active" to="/pricing">
                     Pricing
-                  </a>
+                  </Link>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" href="#">
+                  <Link class="nav-link active" to="/support">
                     Support
-                  </a>
+                  </Link>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link active" href="#">
+                  <Link class="nav-link active" href="#">
                     <i class="fa fa-bars" aria-hidden="true"></i>
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
