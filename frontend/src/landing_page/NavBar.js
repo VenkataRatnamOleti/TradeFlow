@@ -65,7 +65,7 @@ function NavBar() {
                   </Link>
                 </li>
                 <li class="nav-item">
-                  <Link class="nav-link active" href="#">
+                  <Link class="nav-link active" to="/">
                     <i class="fa fa-bars" aria-hidden="true"></i>
                   </Link>
                 </li>
