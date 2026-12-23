@@ -1,5 +1,7 @@
+import Hero from "./Hero";
+
 function ProductsPage() {
-  return <h1>Products Page</h1>;
+  return <Hero />;
 }
 
 export default ProductsPage;
