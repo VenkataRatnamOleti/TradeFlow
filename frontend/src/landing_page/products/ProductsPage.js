@@ -46,6 +46,10 @@ function ProductsPage() {
         playStore="/images/googlePlayBadge.svg"
         appStore="/images/appstoreBadge.svg"
       />
+      <p className="text-center mb-5 mt-5">
+        Want to know more about our technology stack? Check out the Zerodha.tech
+        blog.
+      </p>
       <Universe />
     </>
   );
