@@ -1,0 +1,12 @@
+.no-margin {
+  margin: 0 !important;
+}
+
+.h-45 {
+  height: 45px;
+  width: 151px;
+}
+
+.short p{
+    margin-right: 10rem;
+}
