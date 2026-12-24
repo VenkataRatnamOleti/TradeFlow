@@ -4,7 +4,10 @@ import Platform from "./Platform";
 function Universe() {
   return (
     <div className="container mt-5 p-5">
-      <div className="row text-center mt-5 p-5" style={{ marginRight: "12rem", marginLeft: "12rem" }}>
+      <div
+        className="row text-center mt-5 p-5"
+        style={{ marginRight: "12rem", marginLeft: "12rem" }}
+      >
         <h3 className="mb-5">Zerodha Universe</h3>
         <h4 className="mb-5 mt-5 pb-5" style={{ fontWeight: "400" }}>
           Extend your trading and investment experience even further with our
@@ -64,6 +67,9 @@ and no mis-selling."
             </div>
           </div>
         </div>
+        <button className="p-3 btn btn-solid theme-primary mt-5">
+          Sign up for free
+        </button>
       </div>
     </div>
   );
