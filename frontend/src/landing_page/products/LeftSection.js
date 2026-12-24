@@ -12,7 +12,7 @@ function LeftSection({
 }) {
   return (
     <div className="container">
-      <div className="row" style={{ marginRight: "9rem", marginLeft: "9rem" }}>
+      <div className="row align-items-center" style={{ marginRight: "9rem", marginLeft: "9rem" }}>
         <div className="col">
           <img src={imageURL} style={{ width: "80%" }} />
         </div>
