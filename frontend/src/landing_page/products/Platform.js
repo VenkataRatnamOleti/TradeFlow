@@ -1,8 +1,8 @@
 function Platform({ imgUrl, desc }) {
   return (
     <>
-      <img src={imgUrl} />
-      <p className="fs-4">{desc}</p>
+      <img src={imgUrl} className="mb-5" style={{width:"40%"}} />
+      <p className="small text-muted mx-auto" style={{width:"70%"}}>{desc}</p>
     </>
   );
 }
