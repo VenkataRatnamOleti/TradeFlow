@@ -1,7 +1,13 @@
 import React from "react";
-
+import Hero from "./Hero";
+import CreateTicket from "./CreateTicket";
 function Support() {
-  return <h1>Support</h1>;
+  return (
+    <>
+      <Hero />
+      <CreateTicket />
+    </>
+  );
 }
 
 export default Support;
