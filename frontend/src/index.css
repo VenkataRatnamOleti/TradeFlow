@@ -15,6 +15,39 @@ code {
     source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-.container{
+.container {
   margin-bottom: 11rem;
+}
+
+#supportHero {
+  padding: 0 250px;
+  color: white;
+}
+
+#supportHero > .row > .col-5 {
+  width: 500px;
+}
+
+#supportHero input {
+  width: 480px;
+  padding: 1rem;
+  height: 4rem;
+  background-color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+#supportHero a {
+  color: white;
+  text-decoration: underline;
+  margin-right: 1rem;
+}
+
+#supportWrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+#supportWrapper h6 {
+  margin-right: 9rem;
 }
