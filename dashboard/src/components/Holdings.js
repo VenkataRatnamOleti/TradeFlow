@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-// import { holdings } from "../data/data";
-
 const Holdings = () => {
   const [holdings, setHoldings] = useState([]);
+
   useEffect(() => {
     axios.get("http://localhost:8080/allHoldings").then((res) => {
       setHoldings(res.data);
     });
   }, []);
+  
   return (
     <>
       <h3 className="title">Holdings ({holdings.length})</h3>
