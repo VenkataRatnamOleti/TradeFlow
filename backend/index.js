@@ -1,10 +1,22 @@
+require("dotenv").config();
 const express = require("express");
-const port = 8080;
+const mongoose = require("mongoose");
+
+const PORT = process.env.PORT || 8080;
+const MONGO_URI = process.env.MONGODB_URI;
 
 const app = express();
 
-app.listen(port, () => {
-  console.log(`Server started at port : ${port}`);
+app.listen(PORT, () => {
+  console.log(`Server started at port : ${PORT}`);
+  mongoose
+    .connect(MONGO_URI)
+    .then(() => {
+      console.log("DB connected Successfully");
+    })
+    .catch((e) => {
+      console.log(e);
+    });
 });
 
 app.get("/", (req, res) => {
