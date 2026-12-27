@@ -1,6 +1,6 @@
-import { model } from "mongoose";
-import { PositionsSchema } from "../schema/PositionsSchema";
+const { model } = require("mongoose");
+const { PositionsSchema } = require( "../schema/PositionsSchema");
 
-const PositionsModel = new model("position", PositionsSchema);
+const PositionsModel = new model("Position", PositionsSchema);
 
-module.exports = { PositionsModel };
+module.exports =  PositionsModel;

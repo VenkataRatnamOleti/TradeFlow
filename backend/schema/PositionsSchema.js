@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+const { Schema } = require("mongoose");
 
 const PositionsSchema = new Schema({
   product: String,
@@ -13,3 +13,5 @@ const PositionsSchema = new Schema({
     default: false,
   },
 });
+
+module.exports = { PositionsSchema };

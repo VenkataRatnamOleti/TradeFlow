@@ -1,6 +1,6 @@
-import { model } from "mongoose";
-import { HoldingsSchema } from "../schema/HoldingsSchema";
+const { model } = require("mongoose");
+const { HoldingsSchema } = require("../schema/HoldingsSchema");
 
-const HoldingsModel = new model("holding", HoldingsSchema);
+const HoldingsModel = new model("Holding", HoldingsSchema);
 
-module.exports = { HoldingsModel };
+module.exports =  HoldingsModel;
