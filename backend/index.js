@@ -4,11 +4,16 @@ const mongoose = require("mongoose");
 const HoldingsModel = require("./model/HoldingsModel");
 const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
+const cors = require("cors");
+const bodyParser = require("body-parser");
 
 const PORT = process.env.PORT || 8080;
 const MONGO_URI = process.env.MONGODB_URI;
 
 const app = express();
+
+app.use(cors());
+app.use(bodyParser.json());
 
 app.get("/", (req, res) => {
   res.send("Boilerplate code added");
