@@ -1,4 +1,4 @@
-import { model, Model } from "mongoose";
+import { model } from "mongoose";
 import { HoldingsSchema } from "../schema/HoldingsSchema";
 
 const HoldingsModel = new model("holding", HoldingsSchema);
