@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { VerticalBarChart } from "./VerticalBarChart";
 
 const Holdings = () => {
   const [holdings, setHoldings] = useState([]);
@@ -9,7 +10,20 @@ const Holdings = () => {
       setHoldings(res.data);
     });
   }, []);
-  
+
+  const labels = holdings.map((stock) => stock["name"]);
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: "Stock Price",
+        data: holdings.map((stock) => stock.price),
+        backgroundColor: "rgba(42, 156, 255, 0.86)",
+      },
+    ],
+  };
+
   return (
     <>
       <h3 className="title">Holdings ({holdings.length})</h3>
@@ -68,6 +82,9 @@ const Holdings = () => {
           <h5>1,553.40 (+5.20%)</h5>
           <p>P&L</p>
         </div>
+      </div>
+      <div className="row">
+        <VerticalBarChart data={data} />
       </div>
     </>
   );
