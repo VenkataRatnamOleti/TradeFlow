@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./OpenAccount.css";
 
 function OpenAccount() {
@@ -10,7 +11,11 @@ function OpenAccount() {
           Modern platforms and apps, ₹0 investments, and flat ₹20 intraday and
           F&O trades.
         </p>
-        <button className="p-3 btn btn-solid theme-primary mt-5">Sign up for free</button>
+        <Link to="/signup" aria-current="page">
+          <button className="p-3 btn btn-solid theme-primary mt-5">
+            Sign up for free
+          </button>
+        </Link>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import Platform from "./Platform";
+import { Link } from "react-router-dom";
 
 function Universe() {
   return (
@@ -67,9 +68,11 @@ and no mis-selling."
             </div>
           </div>
         </div>
-        <button className="p-3 btn btn-solid theme-primary mt-5">
-          Sign up for free
-        </button>
+        <Link to="/signup" aria-current="page">
+          <button className="p-3 btn btn-solid theme-primary mt-5">
+            Sign up for free
+          </button>
+        </Link>
       </div>
     </div>
   );

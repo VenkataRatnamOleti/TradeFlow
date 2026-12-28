@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Hero.css";
 function Hero() {
   return (
@@ -10,9 +11,12 @@ function Hero() {
           Online platform to invest in stocks, IPOs, derivatives, mutual funds,
           ETFs, bonds, and more.
         </p>
-        <button className="p-3 btn btn-solid theme-primary mt-5">
-          Sign up for free
-        </button>
+
+        <Link to="/signup" aria-current="page">
+          <button className="p-3 btn btn-solid theme-primary mt-5">
+            Sign up for free
+          </button>
+        </Link>
       </div>
     </div>
   );
