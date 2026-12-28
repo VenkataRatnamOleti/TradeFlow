@@ -15,14 +15,21 @@ function Signup() {
             Signup now
           </h1>
           <h4 className="gray">Or track your existing application</h4>
-          <input
-            type="text"
-            name="username"
-            class="form-control"
-            id="username"
-            required
-            placeholder="Email"
-          />
+          <form
+            className="form-control"
+            for="username"
+            data-bs-theme="light"
+            style={{ verticalAlign: "middle" }}
+          >
+            <label className="form-label me-5 mt-3">Email</label>
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              required
+              placeholder="Enter your Email"
+            />
+          </form>
           <p className="mb-5 pb-5">You will receive an OTP on this email</p>
           <button className="continueBtn mb-5 pb-5">Continue</button>
           <h4 className="blue">Want to open an NRI account?</h4>
