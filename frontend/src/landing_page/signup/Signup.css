@@ -1,0 +1,15 @@
+.gray {
+  color: gray;
+  font-weight: 300;
+}
+
+.continueBtn {
+background-color: #387ed1;
+  border: none;
+  padding: 0.5rem 3.5rem;
+  border-radius: 4px;
+}
+
+.blue {
+  color: #387ed1;
+}
