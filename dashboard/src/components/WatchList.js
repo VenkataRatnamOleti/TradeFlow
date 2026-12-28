@@ -5,6 +5,8 @@ import {
   KeyboardArrowDown,
   KeyboardArrowUp,
   MoreHoriz,
+  DeleteOutlined,
+  ListOutlined,
 } from "@mui/icons-material";
 import { watchlist } from "../data/data";
 import { PieChart } from "./PieChart";
@@ -113,6 +115,11 @@ const WatchlistActions = ({ uid }) => {
         >
           <button className="sell">Sell</button>
         </Tooltip>
+        <Tooltip placement="top" title="List" arrow TransitionComponent={Grow}>
+          <button className="action">
+            <ListOutlined className="icon" />
+          </button>
+        </Tooltip>
         <Tooltip
           placement="top"
           title="Analytics"
@@ -121,6 +128,16 @@ const WatchlistActions = ({ uid }) => {
         >
           <button className="action">
             <BarChartOutlined className="icon" />
+          </button>
+        </Tooltip>
+        <Tooltip
+          placement="top"
+          title="Delete"
+          arrow
+          TransitionComponent={Grow}
+        >
+          <button className="action">
+            <DeleteOutlined className="icon" />
           </button>
         </Tooltip>
         <Tooltip placement="top" title="More" arrow TransitionComponent={Grow}>
