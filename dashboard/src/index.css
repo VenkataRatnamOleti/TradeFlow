@@ -52,7 +52,7 @@ code {
 }
 
 .btn-green {
-  background: #4caf50;
+  background: #4caf50 !important;
 }
 
 .btn-blue {
@@ -98,9 +98,9 @@ code {
 }
 
 .table .data {
-  display: flex;
+  display: flex !important;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between !important;
 }
 
 .table .data > * {
@@ -113,12 +113,12 @@ code {
 }
 
 .imp {
-  font-size: 1.5rem;
-  color: #313131;
+  font-size: 1.5rem !important;
+  color: #313131 !important;
 }
 
 .colored {
-  color: #4184f3;
+  color: #4184f3 !important;
 }
 
 .table hr {
@@ -236,7 +236,7 @@ code {
 .col p {
   font-size: 0.8rem;
   color: rgb(153, 153, 153);
-  font-weight: 300;
+  font-weight: 400 !important;
   margin-top: 2%;
 }
 
@@ -517,7 +517,6 @@ hr {
 }
 
 .data {
-  width: 50%;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -525,12 +524,13 @@ hr {
 
 .data .first h3 {
   font-size: 2.5rem;
-  font-weight: 300;
+  font-weight: 400;
   color: rgb(71, 71, 71);
 }
 
 .data .first p {
   font-size: 0.8rem;
+  font-weight: 400 !important;
   color: rgb(136, 136, 136);
 }
 

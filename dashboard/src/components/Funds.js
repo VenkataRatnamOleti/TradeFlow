@@ -13,7 +13,8 @@ const Funds = () => {
       <div className="row">
         <div className="col">
           <span>
-            <p>Equity</p>
+            
+            <h3>Equity</h3>
           </span>
 
           <div className="table">
