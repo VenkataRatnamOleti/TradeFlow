@@ -15,7 +15,7 @@ const Orders = () => {
         <Link onClick={handleGetActive} className="btn">
           Get started
         </Link>
-      {isGetActive && <Buy />}
+      {isGetActive && <Buy method={handleGetActive} />}
 
       </div>
     </div>
