@@ -1,19 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import WithdrawFunds from "./WithdrawFunds";
+import AddFunds from "./AddFunds";
 
 const Funds = () => {
+  const [isAddActive, setIsAddActive] = useState(false);
+  const [isWithdrawActive, setIsWithdrawActive] = useState(false);
+
+  const handleAdd = (e) => {
+    setIsAddActive(!isAddActive);
+  };
+
+  const handleWithdraw = (e) => {
+    setIsWithdrawActive(!isWithdrawActive);
+  };
+
   return (
     <>
       <div className="funds">
         <p>Instant, zero-cost fund transfers with UPI </p>
-        <Link className="btn btn-green">Add funds</Link>
-        <Link className="btn btn-blue">Withdraw</Link>
+        <Link className="btn btn-green" onClick={handleAdd}>
+          Add funds
+        </Link>
+        <Link className="btn btn-blue" onClick={handleWithdraw}>
+          Withdraw
+        </Link>
       </div>
 
       <div className="row">
         <div className="col">
           <span>
-            
             <h3>Equity</h3>
           </span>
 
@@ -82,6 +98,8 @@ const Funds = () => {
           </div>
         </div>
       </div>
+      {isAddActive && <AddFunds handleAdd={handleAdd}/>}
+      {isWithdrawActive && <WithdrawFunds handleWithdraw={handleWithdraw}/>}
     </>
   );
 };
