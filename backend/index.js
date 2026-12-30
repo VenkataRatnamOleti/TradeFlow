@@ -227,6 +227,11 @@ app.get("/allPositions", async (req, res) => {
   res.json(allPositions);
 });
 
+app.get("/stocks", async (req, res) => {
+  let stocks = await Stock.find({});
+  res.json(stocks);
+})
+
 app.listen(PORT, () => {
   console.log(`Server started at port : ${PORT}`);
   mongoose
