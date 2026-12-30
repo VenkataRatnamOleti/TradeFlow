@@ -6,6 +6,7 @@ const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
 const cors = require("cors");
 const bodyParser = require("body-parser");
+const stocks = require("./data/stocks");
 
 const PORT = process.env.PORT || 8080;
 const MONGO_URI = process.env.MONGODB_URI;
@@ -18,6 +19,14 @@ app.use(bodyParser.json());
 app.get("/", (req, res) => {
   res.send("Boilerplate code added");
 });
+
+app.get("/allData", async (req, res) => {
+  for(let stock of stocks){
+    console.log(stock);
+  }
+  res.send("Done!");
+});
+
 
 app.get("/addHoldings", async (req, res) => {
   let holdings = [
