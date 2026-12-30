@@ -1,11 +1,14 @@
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
+const cors = require("cors");
+const bodyParser = require("body-parser");
+
 const HoldingsModel = require("./model/HoldingsModel");
 const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
-const cors = require("cors");
-const bodyParser = require("body-parser");
+const Stock = require("./model/Stock");
+
 const stocks = require("./data/stocks");
 
 const PORT = process.env.PORT || 8080;
@@ -20,10 +23,11 @@ app.get("/", (req, res) => {
   res.send("Boilerplate code added");
 });
 
-app.get("/allData", async (req, res) => {
-  for(let stock of stocks){
-    console.log(stock);
-  }
+app.get("/initDB", async (req, res) => {
+  stocks.forEach((item) => {
+    let newStock = new Stock(item);
+    newStock.save();
+  })
   res.send("Done!");
 });
 
