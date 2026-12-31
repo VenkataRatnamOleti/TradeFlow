@@ -1,22 +1,29 @@
 const { Schema } = require("mongoose");
+const bcrypt = require("bcrypt");
 
 const UserSchema = new Schema(
   {
     username: {
       type: String,
-      required: true,
+      required: [true, "Your username is required"],
       trim: true,
     },
     email: {
       type: String,
-      required: true,
+      required: [true, "Your email is required"],
       unique: true,
       lowercase: true,
       trim: true,
     },
+    phone: {
+      type: String,
+      required: [true, "Your Phone Number is required"],
+      unique: true,
+      trim: true,
+    },
     password: {
       type: String,
-      required: true,
+      required: [true, "Your password is required"],
     },
 
     // Wallet & Money Added
@@ -53,5 +60,9 @@ const UserSchema = new Schema(
   },
   { timestamps: true },
 );
+
+UserSchema.pre("save", async () => {
+  this.password = await bcrypt.hash(this.password, 12);
+});
 
 module.exports = UserSchema;
