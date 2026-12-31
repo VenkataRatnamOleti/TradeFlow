@@ -20,8 +20,8 @@ function CreateTicket() {
             <a href="">Offline Account Opening</a>
             <a href="">Company, Partnership and HUF Account Opening</a>
             <a href="">NRI Account Opening</a>
-            <a href="">Charges at Zerodha</a>
-            <a href="">Zerodha IDFC FIRST Bank 3-in-1 Account</a>
+            <a href="">Charges at TradeFlow</a>
+            <a href="">TradeFlow IDFC FIRST Bank 3-in-1 Account</a>
             <a href="">Getting Started</a>
           </div>
         </div>
@@ -75,8 +75,8 @@ function CreateTicket() {
             <a href="">Offline Account Opening</a>
             <a href="">Company, Partnership and HUF Account Opening</a>
             <a href="">NRI Account Opening</a>
-            <a href="">Charges at Zerodha</a>
-            <a href="">Zerodha IDFC FIRST Bank 3-in-1 Account</a>
+            <a href="">Charges at TradeFlow</a>
+            <a href="">TradeFlow IDFC FIRST Bank 3-in-1 Account</a>
             <a href="">Getting Started</a>
           </div>
         </div>

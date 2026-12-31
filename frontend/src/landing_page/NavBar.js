@@ -15,7 +15,7 @@ function NavBar() {
     >
       <div class="container">
         <Link class="navbar-brand" to="/">
-          <img src="images/logo.svg" style={{ width: "25%" }} />
+          <img src="images/logo.svg" style={{ width: "40%" }} />
         </Link>
         <button
           class="btn-icon navbar-toggler"

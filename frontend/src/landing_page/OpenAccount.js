@@ -6,7 +6,7 @@ function OpenAccount() {
   return (
     <div className="container mt-5 mb-5">
       <div className="row text-center">
-        <h3 className="mt-5 mb-5 fs-5">Open a Zerodha account</h3>
+        <h3 className="mt-5 mb-5 fs-5">Open a TradeFlow account</h3>
         <p className="mt-5 mb-5">
           Modern platforms and apps, ₹0 investments, and flat ₹20 intraday and
           F&O trades.

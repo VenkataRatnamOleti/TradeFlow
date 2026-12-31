@@ -62,7 +62,7 @@ function Signup() {
         style={{ marginRight: "9rem", marginLeft: "9rem" }}
       >
         <div className="col">
-          <img src="/images/signup.png" alt="signup.png"/>
+          <img src="/images/signup.png" alt="signup.png" />
         </div>
         <div className="col ps-5 ms-5">
           <h1 className="fs-1" style={{ color: "black" }}>
@@ -102,10 +102,10 @@ function Signup() {
       </div>
       <div className="row text-center mt-5 pt-10">
         <p>
-          By submitting your contact details, you authorize Zerodha to contact
+          By submitting your contact details, you authorize TradeFlow to contact
           you even if you are registered on DND & conduct online KYC for trading
           & demat account opening as per KRA regulations and PMLA guidelines. To
-          learn about the details we collect when you sign up with Zerodha,
+          learn about the details we collect when you sign up with TradeFlow,
           visit our support article.
         </p>
         <p>

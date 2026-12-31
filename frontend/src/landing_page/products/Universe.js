@@ -9,7 +9,7 @@ function Universe() {
         className="row text-center mt-5 p-5"
         style={{ marginRight: "12rem", marginLeft: "12rem" }}
       >
-        <h3 className="mb-5">Zerodha Universe</h3>
+        <h3 className="mb-5">TradeFlow Universe</h3>
         <h4 className="mb-5 mt-5 pb-5" style={{ fontWeight: "400" }}>
           Extend your trading and investment experience even further with our
           partner platforms

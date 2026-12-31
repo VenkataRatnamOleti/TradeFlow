@@ -10,7 +10,7 @@ function Stats() {
           <div className="mt-5">
             <h3 className="fs-4">Customer-first always</h3>
             <p className="text-secondary">
-              That's why 1.8+ crore customers trust Zerodha with ~ ₹9 lakh
+              That's why 1.8+ crore customers trust TradeFlow with ~ ₹9 lakh
               crores of equity investments, making us India’s largest broker;
               contributing to 15% of daily retail exchange volumes in India.
             </p>
@@ -24,7 +24,7 @@ function Stats() {
             </p>
           </div>
           <div className="mt-3">
-            <h3 className="fs-4">The Zerodha universe</h3>
+            <h3 className="fs-4">The TradeFlow universe</h3>
             <p className="text-secondary">
               Not just an app, but a whole ecosystem. Our investments in 30+
               fintech startups offer you tailored services specific to your

@@ -3,7 +3,7 @@ import React from "react";
 function Hero() {
   return (
     <div className="container pt-5">
-      <div className="row mt-5 mb-5" style={{paddingTop:"2.5rem"}}>
+      <div className="row mt-5 mb-5" style={{ paddingTop: "2.5rem" }}>
         <h3 className="fs-2 text-center">
           We pioneered the discount broking model in India.
           <br />
@@ -19,7 +19,7 @@ function Hero() {
             We kick-started operations on the 15th of August, 2010 with the goal
             of breaking all barriers that traders and investors face in India in
             terms of cost, support, and technology. We named the company
-            Zerodha, a combination of Zero and "Rodha", the Sanskrit word for
+            TradeFlow, a combination of Zero and "Rodha", the Sanskrit word for
             barrier.
           </p>
           <p>
