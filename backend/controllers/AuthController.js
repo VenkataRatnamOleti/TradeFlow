@@ -14,7 +14,8 @@ module.exports.Signup = async (req, res, next) => {
     const token = createSecretToken(user._id);
     res.cookie("token", token, {
       withCredentials: true,
-      httpOnly: false,
+      httpOnly: true,
+      sameSite: "lax",
     });
     res
       .status(201)
@@ -23,7 +24,7 @@ module.exports.Signup = async (req, res, next) => {
   } catch (error) {
     console.error(error);
   }
-}; 
+};
 
 module.exports.Login = async (req, res, next) => {
   try {
@@ -43,6 +44,7 @@ module.exports.Login = async (req, res, next) => {
     res.cookie("token", token, {
       withCredentials: true,
       httpOnly: false,
+      sameSite: "lax",
     });
     res
       .status(201)
