@@ -1,4 +1,4 @@
-const mondel = require("mongoose");
+const {model} = require("mongoose");
 const UserSchema = require("../schema/UserSchema");
 
 const User = new model("User",UserSchema);

@@ -1,23 +1,37 @@
+// Env
 require("dotenv").config();
+
+// Packages
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
 
+// Models
 const HoldingsModel = require("./model/HoldingsModel");
 const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
 const Stock = require("./model/Stock");
 
+// Data
 const stocks = require("./data/stocks");
 
+// Routes
+const authRoute = require("./routes/AuthRoute");
+
+// .env variables extraction
 const PORT = process.env.PORT || 8080;
 const MONGO_URI = process.env.MONGODB_URI;
 
 const app = express();
 
+// Middlewares
 app.use(cors());
 app.use(bodyParser.json());
+app.use(cookieParser())
+app.use(express.json())
+app.use("/", authRoute)
 
 app.get("/", (req, res) => {
   res.send("Boilerplate code added");

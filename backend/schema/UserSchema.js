@@ -19,7 +19,6 @@ const UserSchema = new Schema(
       type: String,
       required: [true, "Your Phone Number is required"],
       unique: true,
-      trim: true,
     },
     password: {
       type: String,
@@ -61,7 +60,7 @@ const UserSchema = new Schema(
   { timestamps: true },
 );
 
-UserSchema.pre("save", async () => {
+UserSchema.pre("save", async function () {
   this.password = await bcrypt.hash(this.password, 12);
 });
 
