@@ -1,4 +1,4 @@
-const User = require("../Models/UserModel");
+const User = require("../model/User");
 require("dotenv").config();
 const jwt = require("jsonwebtoken");
 
