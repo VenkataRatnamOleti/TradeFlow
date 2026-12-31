@@ -27,11 +27,17 @@ const MONGO_URI = process.env.MONGODB_URI;
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://localhost:3001"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  }),
+);
 app.use(bodyParser.json());
-app.use(cookieParser())
-app.use(express.json())
-app.use("/", authRoute)
+app.use(cookieParser());
+app.use(express.json());
+app.use("/", authRoute);
 
 app.get("/", (req, res) => {
   res.send("Boilerplate code added");
@@ -41,10 +47,9 @@ app.get("/initDB", async (req, res) => {
   stocks.forEach((item) => {
     let newStock = new Stock(item);
     newStock.save();
-  })
+  });
   res.send("Done!");
 });
-
 
 app.get("/addHoldings", async (req, res) => {
   let holdings = [
@@ -244,7 +249,7 @@ app.get("/allPositions", async (req, res) => {
 app.get("/stocks", async (req, res) => {
   let stocks = await Stock.find({});
   res.json(stocks);
-})
+});
 
 app.listen(PORT, () => {
   console.log(`Server started at port : ${PORT}`);
