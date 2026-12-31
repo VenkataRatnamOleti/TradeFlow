@@ -54,3 +54,23 @@ module.exports.Login = async (req, res, next) => {
     console.error(error);
   }
 };
+
+module.exports.Logout = (req, res) => {
+  // 1. Clear specific cookies (must match the options used when setting them)
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production', // true in HTTPS
+    sameSite: 'strict', // or 'lax' / 'none' depending on your setup
+    path: '/'
+  });
+
+  // 2. If you want to clear all cookies sent by the browser (requires cookie-parser)
+  if (req.cookies) {
+    Object.keys(req.cookies).forEach((cookieName) => {
+      res.clearCookie(cookieName, { path: '/' });
+    });
+  }
+
+  // 3. Send confirmation back to React
+  res.status(200).json({ message: 'Cookies cleared successfully' });
+}

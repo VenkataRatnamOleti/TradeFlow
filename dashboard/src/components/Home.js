@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { ToastContainer, toast } from "react-toastify";
 
 import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
@@ -38,19 +37,20 @@ const Home = () => {
   }, []);
 
   const handleLogout = async () => {
-    await axios.post(
+    const response = await axios.post(
       "http://localhost:8080/logout",
       {},
       { withCredentials: true },
     );
-    window.location.href = "http://localhost:3000";
+
+      window.location.href = "http://localhost:3000";
   };
 
   if (loading) return <div>Loading TradeFlow Dashboard...</div>;
 
   return (
     <>
-      <TopBar />
+      <TopBar logout={handleLogout}/>
       <Dashboard />
     </>
   );

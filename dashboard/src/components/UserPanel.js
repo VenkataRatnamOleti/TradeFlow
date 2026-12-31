@@ -1,6 +1,6 @@
 import "./UserPanel.css";
 
-function UserPanel() {
+function UserPanel({logout}) {
   return (
     <div className="container userpanel">
       <h3>TradeFlow User</h3>
@@ -32,7 +32,7 @@ function UserPanel() {
       <p>
         <i class="fa fa-question-circle" aria-hidden="true"></i>Help
       </p>
-      <p>
+      <p onClick={logout}>
         <i class="fa fa-sign-out" aria-hidden="true"></i>Logout
       </p>
     </div>

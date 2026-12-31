@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import UserPanel from "./UserPanel";
 
-const Menu = () => {
+const Menu = ({logout}) => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
@@ -97,7 +97,7 @@ const Menu = () => {
           </div>
         </div>
       </div>
-      {isProfileOpen && <UserPanel />}
+      {isProfileOpen && <UserPanel logout={logout}/>}
     </>
   );
 };
