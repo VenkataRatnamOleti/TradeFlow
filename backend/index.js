@@ -13,6 +13,7 @@ const HoldingsModel = require("./model/HoldingsModel");
 const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
 const Stock = require("./model/Stock");
+const User = require("./model/User");
 
 // Data
 const stocks = require("./data/stocks");
@@ -250,6 +251,16 @@ app.get("/stocks", async (req, res) => {
   let stocks = await Stock.find({});
   res.json(stocks);
 });
+
+app.get("/:id", async (req, res)=>{
+try {
+    const user = await User.findById(req.params.id).select("-password");
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (err) {
+    res.status(400).json({ message: "Invalid user ID" });
+  }
+}); 
 
 app.listen(PORT, () => {
   console.log(`Server started at port : ${PORT}`);
