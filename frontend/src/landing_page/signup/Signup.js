@@ -1,11 +1,14 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Signup.css";
 import axios from "axios";
 import { toast } from "react-toastify";
 
 function Signup() {
   const [inputValue, setInputValue] = useState({
+    username: "",
     email: "",
+    phone: "",
     password: "",
   });
   const handleOnChange = (e) => {
@@ -30,7 +33,7 @@ function Signup() {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:8080/login",
+        "http://localhost:8080/signup",
         {
           ...inputValue,
         },
@@ -50,7 +53,9 @@ function Signup() {
     }
     setInputValue({
       ...inputValue,
+      username: "",
       email: "",
+      phone: "",
       password: "",
     });
   };
@@ -69,35 +74,68 @@ function Signup() {
             Signup now
           </h1>
           <h4 className="gray">Or track your existing application</h4>
-          <form
-            className="form-control"
-            data-bs-theme="light"
-            style={{ verticalAlign: "middle" }}
-          >
-            <label className="form-label me-5 mt-3">Email</label>
-            <input
-              type="email"
-              name="email"
-              class="form-control"
-              required
-              placeholder="Enter your Email"
-              onChange={handleOnChange}
-            />
-            <label className="form-label me-5 mt-3">Password</label>
-            <input
-              type="password"
-              name="password"
-              class="form-control"
-              required
-              placeholder="Enter your Password"
-              onChange={handleOnChange}
-            />
+          <form data-bs-theme="light" style={{ verticalAlign: "middle" }}>
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1">
+                @
+              </span>
+              <input
+                type="text"
+                name="username"
+                class="form-control"
+                placeholder="Username"
+                aria-label="Username"
+                aria-describedby="basic-addon1"
+                onChange={handleOnChange}
+              />
+            </div>
+
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1">
+                +91
+              </span>
+              <input
+                type="text"
+                class="form-control"
+                name="phone"
+                placeholder="Phone"
+                aria-label="Phone"
+                aria-describedby="basic-addon2"
+                onChange={handleOnChange}
+              />
+            </div>
+
+            <div class="input-group mb-3">
+              <input
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="Email"
+                aria-label="Email"
+                aria-describedby="basic-addon2"
+                onChange={handleOnChange}
+              />
+            </div>
+
+            <div class="input-group mb-3">
+              <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Password"
+                aria-label="Password"
+                aria-describedby="basic-addon2"
+                onChange={handleOnChange}
+              />
+            </div>
           </form>
           <p className="mb-5 pb-5">You will receive an OTP on this email</p>
           <button className="continueBtn mb-5 pb-5" onClick={handleSubmit}>
             Continue
           </button>
-          <h4 className="blue">Want to open an NRI account?</h4>
+          <Link to="/login">
+            <h4 className="blue">Already have an Account? Login here.</h4>
+          </Link>
         </div>
       </div>
       <div className="row text-center mt-5 pt-10">
