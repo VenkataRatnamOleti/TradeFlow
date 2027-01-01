@@ -13,6 +13,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 const StockSearchList = ({
   endpoint = "http://localhost:8080/stocks",
   onSelectStock,
+  handleIsBuyActive
 }) => {
   const [stocks, setStocks] = useState([]);
   const [query, setQuery] = useState("");
@@ -91,6 +92,7 @@ const StockSearchList = ({
               <th>Chg.</th>
               <th>Chg. %</th>
               <th>Volume</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -131,6 +133,7 @@ const StockSearchList = ({
                         : `${stock.changePercent?.toFixed(2)}%`}
                     </td>
                     <td>{stock.volume?.toLocaleString("en-IN")}</td>
+                    <td onClick={handleIsBuyActive}><button className="buy" >Buy</button></td>
                   </tr>
                 );
               })

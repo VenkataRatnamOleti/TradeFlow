@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import WithdrawFunds from "./WithdrawFunds";
 import AddFunds from "./AddFunds";
 
-const Funds = () => {
+const Funds = ({user}) => {
   const [isAddActive, setIsAddActive] = useState(false);
   const [isWithdrawActive, setIsWithdrawActive] = useState(false);
 
@@ -36,7 +36,7 @@ const Funds = () => {
           <div className="table">
             <div className="data">
               <p>Available margin</p>
-              <p className="imp colored">4,043.10</p>
+              <p className="imp colored">{user.availableBalance}</p>
             </div>
             <div className="data">
               <p>Used margin</p>

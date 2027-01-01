@@ -3,11 +3,15 @@ import { Link } from "react-router-dom";
 import Buy from "./Buy";
 import StockSearchList from "./StockSearchList";
 
-const Orders = () => {
+const Orders = ({user}) => {
   const [isGetActive, setIsGetActive] = useState(false);
+  const [isBuyActive, setIsBuyActive] = useState(false);
   const handleGetActive = (index) => {
     setIsGetActive(!isGetActive);
   };
+  const handleIsBuyActive = (index)=>{
+    setIsBuyActive(!isBuyActive);
+  }
   return (
     <div className="orders">
       <div className="no-orders">
@@ -16,7 +20,7 @@ const Orders = () => {
         <Link onClick={handleGetActive} className="btn">
           Get started
         </Link>
-        {isGetActive && <Buy method={handleGetActive} />}
+        {isBuyActive && <Buy method={handleIsBuyActive} />}
         {isGetActive && (
           <div
             style={{
@@ -31,7 +35,7 @@ const Orders = () => {
               padding:"1rem"
             }}
           >
-            <StockSearchList />
+            <StockSearchList handleIsBuyActive={handleIsBuyActive}/>
           </div>
         )}
       </div>

@@ -3,10 +3,8 @@ import {
   Button,
   FormControlLabel,
   Radio,
-  Link,
 } from "@mui/material";
 
-import "./Buy.css"
 function Buy({ method }) {
   const blackRadioStyles = {
     color: "white",
@@ -19,7 +17,7 @@ function Buy({ method }) {
   };
 
   const textFieldStyles = {
-    width: "150px",
+    width: "400px",
   };
 
   return (
@@ -35,6 +33,7 @@ function Buy({ method }) {
         boxShadow: "0 0 1px",
       }}
     >
+      <form>
       <div className="col container">
         <div
           style={{
@@ -58,39 +57,24 @@ function Buy({ method }) {
             </span>{" "}
             x 1 Qty
           </h2>
-          <FormControlLabel
-            value="longterm"
-            control={<Radio sx={blackRadioStyles} />}
-            label="BSE &#8377; 212.75"
-          />
-          <FormControlLabel
-            value="longterm"
-            control={<Radio sx={blackRadioStyles} />}
-            label="NSE &#8377; 212.70"
-          />
-        </div>
-        <div>
-          <p>Regular Cover AMO</p>
         </div>
         <hr />
         <div className="col" style={{ padding: "1rem" }}>
           <div className="row">
-            <div className="col">
               <FormControlLabel
+                htmlFor="type"
                 value="intraday"
                 control={<Radio />}
-                label="Intraday"
+                label="Position"
               />
-            </div>
-            <div className="col">
               <FormControlLabel
+              htmlFor="type"
                 value="longterm"
                 control={<Radio />}
-                label="Longterm"
+                label="Holding"
               />
-            </div>
           </div>
-          <div className="inputItems row">
+          <div className="row">
             <div className="col">
               <TextField
                 id="outlined-basic"
@@ -99,44 +83,6 @@ function Buy({ method }) {
                 type="number"
                 sx={textFieldStyles}
               />
-              <br />
-              <Link href="">More</Link>
-            </div>
-            <div className="arrows">
-              <i class="fa fa-arrows" aria-hidden="true"></i>
-            </div>
-            <div className="col">
-              <TextField
-                id="outlined-basic"
-                label="Price"
-                variant="outlined"
-                type="number"
-                sx={textFieldStyles}
-              />
-              <br />
-              <FormControlLabel
-                value="market"
-                control={<Radio />}
-                label="Market"
-              />
-              <FormControlLabel
-                value="limit"
-                control={<Radio />}
-                label="Limit"
-              />
-            </div>
-            <div className="col">
-              <TextField
-                id="outlined-basic"
-                label="Trigger Price"
-                variant="outlined"
-                type="number"
-                disabled
-                sx={textFieldStyles}
-              />
-              <br />
-              <FormControlLabel value="sl" control={<Radio />} label="SL" />
-              <FormControlLabel value="slm" control={<Radio />} label="SL-M" />
             </div>
           </div>
         </div>
@@ -175,6 +121,7 @@ function Buy({ method }) {
           </div>
         </div>
       </div>
+      </form>
     </div>
   );
 }

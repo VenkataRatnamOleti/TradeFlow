@@ -49,7 +49,7 @@ const Home = () => {
   return (
     <>
       <TopBar logout={handleLogout} />
-      <Dashboard />
+      <Dashboard user={user}/>
     </>
   );
 };

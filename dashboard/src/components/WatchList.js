@@ -11,7 +11,7 @@ import {
 import { watchlist } from "../data/data";
 import { PieChart } from "./PieChart";
 
-const WatchList = () => {
+const WatchList = ({user}) => {
   const data = {
     labels: watchlist.map((stock) => stock.name),
     datasets: [

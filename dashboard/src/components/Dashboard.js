@@ -10,17 +10,17 @@ import Positions from "./Positions";
 import Summary from "./Summary";
 import WatchList from "./WatchList";
 
-const Dashboard = () => {
+const Dashboard = ({user}) => {
   return (
     <div className="dashboard-container">
-      <WatchList />
+      <WatchList user={user} />
       <div className="content">
         <Routes>
-          <Route exact path="/" element={<Summary />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/holdings" element={<Holdings />} />
-          <Route path="/positions" element={<Positions />} />
-          <Route path="/funds" element={<Funds />} />
+          <Route exact path="/" element={<Summary user={user} />} />
+          <Route path="/orders" element={<Orders user={user} />} />
+          <Route path="/holdings" element={<Holdings user={user} />} />
+          <Route path="/positions" element={<Positions user={user} />} />
+          <Route path="/funds" element={<Funds user={user} />} />
           <Route path="/apps" element={<Apps />} />
         </Routes>
       </div>

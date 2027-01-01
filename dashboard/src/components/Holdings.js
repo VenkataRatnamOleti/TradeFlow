@@ -2,31 +2,22 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { VerticalBarChart } from "./VerticalBarChart";
 
-const Holdings = () => {
-  const [holdings, setHoldings] = useState([]);
-
-  useEffect(() => {
-    axios.get("http://localhost:8080/allHoldings").then((res) => {
-      setHoldings(res.data);
-    });
-  }, []);
-
-  const labels = holdings.map((stock) => stock["name"]);
+const Holdings = ({ user }) => {
+  const labels = user.holdings.map((stock) => stock["name"]);
 
   const data = {
     labels,
     datasets: [
       {
         label: "Stock Price",
-        data: holdings.map((stock) => stock.price),
+        data: user.holdings.map((stock) => stock.price),
         backgroundColor: "rgba(42, 156, 255, 0.86)",
       },
     ],
   };
-
   return (
     <>
-      <h3 className="title">Holdings ({holdings.length})</h3>
+      <h3 className="title">Holdings ({user.holdings.length})</h3>
 
       <div className="order-table">
         <table>
@@ -41,7 +32,7 @@ const Holdings = () => {
             <th>Day chg.</th>
           </tr>
 
-          {holdings.map((stock, index) => {
+          {user.holdings.map((stock, index) => {
             const currVal = stock.price * stock.qty;
             const isProfit = currVal - stock.avg * stock.qty >= 0.0;
             const profitClass = isProfit ? "profit" : "loss";
@@ -67,19 +58,15 @@ const Holdings = () => {
 
       <div className="row">
         <div className="col">
-          <h5>
-            29,875.<span>55</span>{" "}
-          </h5>
+          <h5>{user.holdingsSummary.totalInvestment}</h5>
           <p>Total investment</p>
         </div>
         <div className="col">
-          <h5>
-            31,428.<span>95</span>{" "}
-          </h5>
+          <h5>{user.holdingsSummary.currentValue}</h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5>{user.holdingsSummary.totalPnL}</h5>
           <p>P&L</p>
         </div>
       </div>

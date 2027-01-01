@@ -1,34 +1,4 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
-
-const Summary = () => {
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const getUser = async () => {
-      try {
-        const verifyRes = await axios.post(
-          "http://localhost:8080/",
-          {},
-          { withCredentials: true },
-        );
-
-        if (verifyRes.data.status) {
-          const userId = verifyRes.data._id;
-
-          const { data } = await axios.get(`http://localhost:8080/${userId}`, {
-            withCredentials: true,
-          });
-          setUser(data);
-        }
-      } catch (error) {
-        console.error("Failed to fetch user data:", error);
-      }
-    };
-
-    getUser();
-  }, []);
-
+const Summary = ({user}) => {
   if (!user) {
     return <p>Loading summary...</p>;
   }

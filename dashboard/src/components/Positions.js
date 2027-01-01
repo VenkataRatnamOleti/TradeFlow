@@ -1,18 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-const Positions = () => {
-  let [positions, setPositions] = useState([]);
-  
-  useEffect(() => {
-    axios.get("http://localhost:8080/allPositions").then((res) => {
-      setPositions(res.data);
-    });
-  }, []);
-
+const Positions = ({user}) => {
   return (
     <>
-      <h3 className="title">Positions ({positions.length})</h3>
+      <h3 className="title">Positions ({user.positions.length})</h3>
 
       <div className="order-table">
         <table>
@@ -26,7 +18,7 @@ const Positions = () => {
             <th>Chg.</th>
           </tr>
 
-          {positions.map((stock, index) => {
+          {user.positions.map((stock, index) => {
             const currVal = stock.price * stock.qty;
             const isProfit = currVal - stock.avg * stock.qty >= 0.0;
             const profitClass = isProfit ? "profit" : "loss";

@@ -25,7 +25,6 @@ const UserSchema = new Schema(
       required: [true, "Your password is required"],
     },
 
-    // Wallet & Money Added
     availableBalance: {
       type: Number,
       default: 10000,
@@ -35,21 +34,39 @@ const UserSchema = new Schema(
       default: 10000,
     },
 
-    // Holdings Summary (Long-term stocks)
     holdingsSummary: {
       totalInvestment: { type: Number, default: 0 },
       currentValue: { type: Number, default: 0 },
       totalPnL: { type: Number, default: 0 },
     },
 
-    // Positions Summary (Intraday / Active trades)
     positionsSummary: {
       totalInvestment: { type: Number, default: 0 },
       currentValue: { type: Number, default: 0 },
       totalPnL: { type: Number, default: 0 },
     },
 
-    // User's Watchlist (References your Stock model)
+    holdings: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Holding",
+      },
+    ],
+
+    positions: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Position",
+      },
+    ],
+
+    orders: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Order",
+      },
+    ],
+
     watchlist: [
       {
         type: Schema.Types.ObjectId,

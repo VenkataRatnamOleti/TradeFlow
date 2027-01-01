@@ -1,13 +1,14 @@
 import "./UserPanel.css";
 
-function UserPanel({logout}) {
+function UserPanel({ logout }) {
   return (
     <div className="container userpanel">
       <h3>TradeFlow User</h3>
       <p className="email">hello@tradeflow.com</p>
       <hr />
       <p>
-        <i class="fa fa-user-o" aria-hidden="true"></i>My Profile <span>/ Settings</span>
+        <i class="fa fa-user-o" aria-hidden="true"></i>My Profile{" "}
+        <span>/ Settings</span>
       </p>
       <hr />
       <p>
@@ -33,7 +34,9 @@ function UserPanel({logout}) {
         <i class="fa fa-question-circle" aria-hidden="true"></i>Help
       </p>
       <p onClick={logout}>
-        <i class="fa fa-sign-out" aria-hidden="true"></i>Logout
+        <a href="#">
+          <i class="fa fa-sign-out" aria-hidden="true"></i>Logout
+        </a>
       </p>
     </div>
   );

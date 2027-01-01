@@ -1,29 +1,17 @@
 const { Schema } = require("mongoose");
 
 const HoldingsSchema = new Schema({
-  name: {
-    type: String,
-    require: true,
-  },
   qty: {
     type: Number,
     require: true,
   },
-  avg: {
-    type: Number,
-    require: true,
+  stock: {
+    type: Schema.Types.ObjectId,
+    ref: "Stock",
   },
-  price: {
-    type: Number,
-    require: true,
-  },
-  net: {
-    type: String,
-    require: true,
-  },
-  day: {
-    type: String,
-    require: true,
+  holder: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
   },
 });
 
