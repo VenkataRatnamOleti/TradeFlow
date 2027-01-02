@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import WithdrawFunds from "./WithdrawFunds";
 import AddFunds from "./AddFunds";
 
-const Funds = ({user}) => {
+const Funds = ({ user }) => {
   const [isAddActive, setIsAddActive] = useState(false);
   const [isWithdrawActive, setIsWithdrawActive] = useState(false);
 
@@ -26,7 +26,6 @@ const Funds = ({user}) => {
           Withdraw
         </Link>
       </div>
-
       <div className="row">
         <div className="col">
           <span>
@@ -40,24 +39,26 @@ const Funds = ({user}) => {
             </div>
             <div className="data">
               <p>Used margin</p>
-              <p className="imp">3,757.30</p>
+              <p className="imp">
+                {user.positionsSummary?.totalInvestment || 0}
+              </p>
             </div>
             <div className="data">
               <p>Available cash</p>
-              <p className="imp">4,043.10</p>
+              <p className="imp">{user.availableBalance}</p>
             </div>
             <hr />
             <div className="data">
               <p>Opening Balance</p>
-              <p>4,043.10</p>
+              <p>{user.totalAddedMoney}</p>
             </div>
             <div className="data">
               <p>Opening Balance</p>
-              <p>3736.40</p>
+              <p>{user.availableBalance}</p>
             </div>
             <div className="data">
               <p>Payin</p>
-              <p>4064.00</p>
+              <p>{user.totalAddedMoney}</p>
             </div>
             <div className="data">
               <p>SPAN</p>
@@ -65,7 +66,7 @@ const Funds = ({user}) => {
             </div>
             <div className="data">
               <p>Delivery margin</p>
-              <p>0.00</p>
+              <p>{user.holdingsSummary?.totalInvestment || 0}</p>
             </div>
             <div className="data">
               <p>Exposure</p>
@@ -73,7 +74,7 @@ const Funds = ({user}) => {
             </div>
             <div className="data">
               <p>Options premium</p>
-              <p>0.00</p>
+              <p>{user.positionsSummary?.totalPnL || 0}</p>
             </div>
             <hr />
             <div className="data">
@@ -82,11 +83,11 @@ const Funds = ({user}) => {
             </div>
             <div className="data">
               <p>Collateral (Equity)</p>
-              <p>0.00</p>
+              <p>{user.holdingsSummary?.currentValue || 0}</p>
             </div>
             <div className="data">
               <p>Total Collateral</p>
-              <p>0.00</p>
+              <p>{user.holdingsSummary?.currentValue || 0}</p>
             </div>
           </div>
         </div>
@@ -98,8 +99,8 @@ const Funds = ({user}) => {
           </div>
         </div>
       </div>
-      {isAddActive && <AddFunds handleAdd={handleAdd}/>}
-      {isWithdrawActive && <WithdrawFunds handleWithdraw={handleWithdraw}/>}
+      {isAddActive && <AddFunds handleAdd={handleAdd} />}
+      {isWithdrawActive && <WithdrawFunds handleWithdraw={handleWithdraw} />}
     </>
   );
 };

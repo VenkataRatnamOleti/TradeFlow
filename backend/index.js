@@ -20,6 +20,8 @@ const stocks = require("./data/stocks");
 // Routes
 const authRoute = require("./routes/AuthRoute");
 const holdingRoute = require("./routes/HoldingRoute");
+const positionRoute = require("./routes/PositionRoute");
+const fundsRoute = require("./routes/FundsRoute");
 
 // .env variables extraction
 const PORT = process.env.PORT || 8080;
@@ -39,8 +41,11 @@ app.use(
 app.use(bodyParser.json());
 app.use(cookieParser());
 app.use(express.json());
+
 app.use("/", authRoute);
 app.use("/holdings", holdingRoute);
+app.use("/positions", positionRoute);
+app.use("/funds",fundsRoute);
 
 app.get("/initDB", async (req, res) => {
   stocks.forEach((item) => {

@@ -45,34 +45,6 @@ const UserSchema = new Schema(
       currentValue: { type: Number, default: 0 },
       totalPnL: { type: Number, default: 0 },
     },
-
-    holdings: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "Holding",
-      },
-    ],
-
-    positions: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "Position",
-      },
-    ],
-
-    orders: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "Order",
-      },
-    ],
-
-    watchlist: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "Stock",
-      },
-    ],
   },
   { timestamps: true },
 );
